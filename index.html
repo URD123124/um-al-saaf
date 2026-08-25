@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أم السعف والليف - Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>أم السعف والليف</h1>
+        <span>نسخة تجريبية</span>
+      </div>
+      <div class="turn-box">
+        <span id="turnLabel">دورك</span>
+        <strong id="timer">01:30</strong>
+      </div>
+    </header>
+
+    <section class="table-wrap">
+      <div class="table" id="table">
+        <div class="seat seat-top">
+          <div class="player-card" data-player="1">
+            <div class="avatar">🤠</div>
+            <div>
+              <strong>شريف</strong>
+              <div class="hearts">❤️❤️❤️❤️</div>
+              <small>🂠 × 4</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="seat seat-left">
+          <div class="player-card" data-player="2">
+            <div class="avatar">🥷</div>
+            <div>
+              <strong>جاسوس</strong>
+              <div class="hearts">❤️❤️❤️</div>
+              <small>🂠 × 3</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="seat seat-right">
+          <div class="player-card" data-player="3">
+            <div class="avatar">🤠</div>
+            <div>
+              <strong>مجرم</strong>
+              <div class="hearts">❤️❤️❤️❤️</div>
+              <small>🂠 × 5</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="center-zone">
+          <div class="pile" id="drawPile">
+            <div class="card-back-mini">أم<br>السعف</div>
+            <span>السحب</span>
+          </div>
+          <div class="pile" id="discardPile">
+            <div class="discard-mini" id="discardTop">—</div>
+            <span>المستخدمة</span>
+          </div>
+        </div>
+
+        <div class="message" id="message">اضغط على كرت لتستخدمه، أو على ? لقراءة الشرح</div>
+
+        <div class="local-status">
+          <strong>أنت</strong>
+          <div id="myHearts" class="my-hearts">❤️❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <div class="hand-area">
+        <div class="cartoon-hand" aria-hidden="true">
+          <div class="palm"></div>
+          <div class="thumb"></div>
+        </div>
+        <div class="hand" id="hand"></div>
+      </div>
+
+      <button id="endTurn" class="end-turn">إنهاء الدور</button>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModal" class="close-btn">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
